@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>For You 💛</title>
+
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      background: linear-gradient(135deg, #a1c4fd, #c2e9fb);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+      font-family: Arial;
+    }
+
+    .box {
+      text-align: center;
+      position: relative;
+    }
+
+    h1 {
+      color: #333;
+      margin-bottom: 20px;
+      transition: 0.4s;
+    }
+
+    img {
+      width: 220px;
+      border-radius: 20px;
+      margin-bottom: 20px;
+      transition: 0.4s;
+    }
+
+    button {
+      padding: 12px 25px;
+      font-size: 18px;
+      border-radius: 20px;
+      border: none;
+      margin: 10px;
+      cursor: pointer;
+      transition: 0.4s;
+    }
+
+    #yes { background: #4CAF50; color: white; }
+    #no { background: #444; color: white; position: absolute; }
+
+    #hidden {
+      display: none;
+      position: absolute;
+      bottom: -100px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: gold;
+    }
+
+    .emoji {
+      position: absolute;
+      font-size: 25px;
+      animation: float 2s linear forwards;
+    }
+
+    @keyframes float {
+      from { transform: translateY(0); opacity: 1; }
+      to { transform: translateY(-220px); opacity: 0; }
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="box">
+  <img id="img" src="https://files.catbox.moe/9h4h2k.jpg">
+  <h1 id="q">Do you enjoy talking to me? 😊</h1>
+  <button id="yes">Yes 💛</button>
+  <button id="no">No 🙃</button>
+  <button id="hidden">Okay… yes 😭</button>
+</div>
+
+<script>
+const questions = [
+  "Do you enjoy talking to me? 😊",
+  "Do I make your day better sometimes? ☀️",
+  "Do you smile when you see my messages? 😌",
+  "Do you feel something special between us? 💫",
+  "Be honest… do you like me a little? 💛",
+  "Okay… do you like me more than a little? 😏",
+  "So… do you kinda like me a lot? 👀",
+  "Last question… do you like me for real? ❤️"
+];
+
+const images = [
+  "https://files.catbox.moe/9h4h2k.jpg",
+  "https://files.catbox.moe/9h4h2k.jpg",
+  "https://files.catbox.moe/9h4h2k.jpg",
+  "https://files.catbox.moe/9h4h2k.jpg"
+];
+
+let i = 0;
+let noCount = 0;
+
+const q = document.getElementById("q");
+const yes = document.getElementById("yes");
+const no = document.getElementById("no");
+const hidden = document.getElementById("hidden");
+const img = document.getElementById("img");
+
+yes.onclick = () => {
+  celebrate();
+  i++;
+
+  if (i < questions.length) {
+    q.innerText = questions[i];
+    img.src = images[i % images.length];
+    reset();
+  } else {
+    q.innerText = "I knew it 😊💛";
+    yes.style.display = "none";
+    no.style.display = "none";
+    hidden.style.display = "none";
+  }
+};
+
+hidden.onclick = yes.onclick;
+
+no.onmouseover = no.onclick = () => {
+  noCount++;
+
+  if (noCount === 1) {
+    move(no);
+  } 
+  else if (noCount === 2) {
+    yes.style.transform = "scale(1.8)";
+    move(no);
+  } 
+  else if (noCount === 3) {
+    yes.style.transform = "scale(4)";
+    q.innerText = "You’re making this harder than it should be 😭";
+    move(no);
+  } 
+  else if (noCount === 4) {
+    yes.style.transform = "scale(7)";
+    q.innerText = "Just press yes already 😭💛";
+    move(no);
+  } 
+  else {
+    yes.style.display = "none";
+    no.style.display = "none";
+    hidden.style.display = "block";
+    q.innerText = "Fine… find the right answer 😌";
+  }
+};
+
+function move(btn) {
+  btn.style.left = Math.random() * (window.innerWidth - 80) + "px";
+  btn.style.top = Math.random() * (window.innerHeight - 80) + "px";
+}
+
+function celebrate() {
+  const emojis = ["💛","✨","😊","💫","❤️"];
+  for (let x = 0; x < 15; x++) {
+    let e = document.createElement("div");
+    e.className = "emoji";
+    e.innerText = emojis[Math.floor(Math.random() * emojis.length)];
+    e.style.left = Math.random() * window.innerWidth + "px";
+    e.style.top = window.innerHeight + "px";
+    document.body.appendChild(e);
+    setTimeout(() => e.remove(), 2000);
+  }
+}
+
+function reset() {
+  yes.style.transform = "scale(1)";
+  yes.style.display = "inline-block";
+  no.style.display = "inline-block";
+  hidden.style.display = "none";
+}
+</script>
+
+</body>
+</html>
